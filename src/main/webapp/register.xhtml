@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces"
+      xmlns:h="jakarta.faces.html">
+
+<f:view>
+  <h:head>
+    <title>Kullanıcı Kayıt</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous" />
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IE0B0hGzo9y5Bp9mYanr8Bu"
+            crossorigin="anonymous"></script>
+  </h:head>
+
+  <h:body styleClass="container">
+
+    <div class="row">
+      <div class="col-sm-4"></div>
+
+      <div class="col-sm-4">
+
+        <h2>Kullanıcı Kayıt</h2>
+
+        <h:form>
+
+          <!-- Name -->
+          <div class="mb-3">
+            <p:outputLabel for="name" value="Ad Soyad" />
+
+            <p:inputText
+                    value="#{userRegisterBean.name}"
+                    placeholder="Adınızı ve soyadınızı giriniz"
+                    id="name"
+                    styleClass="form-control"
+                    required="true"
+                    requiredMessage="Ad Soyad alanı zorunludur." />
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <p:outputLabel for="email" value="E-mail" />
+
+            <p:inputText
+                    value="#{userRegisterBean.email}"
+                    placeholder="E-Mail"
+                    type="email"
+                    id="email"
+                    styleClass="form-control"
+                    required="true"
+                    requiredMessage="E-mail alanı zorunludur." />
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <p:outputLabel for="password" value="Şifre" />
+
+            <p:inputText
+                    value="#{userRegisterBean.password}"
+                    placeholder="Şifre"
+                    type="password"
+                    id="password"
+                    styleClass="form-control"
+                    required="true"
+                    requiredMessage="Şifre alanı zorunludur." />
+          </div>
+
+          <!-- Buttons -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+
+              <!-- Validasyon yaparak kayıt işlemi -->
+              <p:commandButton
+                      action="#{userRegisterBean.userRegister()}"
+                      value="Kayıt Ol"
+                      ajax="false" />
+
+              <!-- Validasyonları atlayarak login sayfasına git -->
+              <p:commandButton
+                      action="#{userRegisterBean.gotoLogin()}"
+                      value="Giriş Yap"
+                      styleClass="p-button-info"
+                      ajax="false"
+                      immediate="true" />
+
+            </div>
+          </div>
+
+        </h:form>
+
+      </div>
+
+      <div class="col-sm-4"></div>
+    </div>
+
+  </h:body>
+</f:view>
+</html>
