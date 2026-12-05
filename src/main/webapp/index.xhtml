@@ -17,16 +17,16 @@
                 <h:form>
                     <div class="mb-3">
                         <p:outputLabel for="email" value="E-mail" />
-                        <p:inputText required="true" value="#{userLoginBean.email}" placeholder="E-Mail" type="email" id="email" styleClass="form-control" />
+                        <p:inputText required="true" value="#{customerLoginBean.email}" placeholder="E-Mail" type="email" id="email" styleClass="form-control" />
                     </div>
                     <div class="mb-3">
                         <p:outputLabel for="password" value="Şifre" />
-                        <p:inputText required="true" value="#{userLoginBean.password}" placeholder="Şifre" type="password" id="password" styleClass="form-control" />
+                        <p:inputText required="true" value="#{customerLoginBean.password}" placeholder="Şifre" type="password" id="password" styleClass="form-control" />
                     </div>
                     <div class="mb-3">
                         <div class="d-flex justify-content-between">
-                            <p:commandButton ajax="false" action="#{userLoginBean.userLogin()}" value="Giriş Yap" />
-                            <p:commandButton immediate="true" ajax="false" action="#{userLoginBean.gotoRegister()}" value="Kayıt Ol" styleClass="p-button-info" />
+                            <p:commandButton ajax="false" action="#{customerLoginBean.customerLogin()}" value="Giriş Yap" />
+                            <p:commandButton immediate="true" ajax="false" action="#{customerLoginBean.gotoRegister()}" value="Kayıt Ol" styleClass="p-button-info" />
                         </div>
                     </div>
                 </h:form>

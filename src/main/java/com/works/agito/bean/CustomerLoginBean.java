@@ -5,15 +5,15 @@ import jakarta.inject.Named;
 import lombok.Getter;
 import lombok.Setter;
 
-@Named("userLoginBean")
+@Named("customerLoginBean")
 @RequestScoped // Tek kullanımlık form değerlerini göndermek için
 @Getter @Setter
-public class UserLoginBean {
+public class CustomerLoginBean {
 
     private String email;
     private String password;
 
-    public void userLogin() {
+    public void customerLogin() {
         System.out.println("Email: " + email);
         System.out.println("Password: " + password);
     }

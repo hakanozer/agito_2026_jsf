@@ -27,6 +27,9 @@
       <div class="col-sm-4">
 
         <h2>Kullanıcı Kayıt</h2>
+        <h:panelGroup rendered="#{not empty param.error}">
+          <p:staticMessage severity="error" summary="ERROR" detail="#{param.error}" style="width: 100%"/>
+        </h:panelGroup>
 
         <h:form>
 
@@ -35,7 +38,7 @@
             <p:outputLabel for="name" value="Ad Soyad" />
 
             <p:inputText
-                    value="#{userRegisterBean.name}"
+                    value="#{customerRegisterBean.name}"
                     placeholder="Adınızı ve soyadınızı giriniz"
                     id="name"
                     styleClass="form-control"
@@ -48,7 +51,7 @@
             <p:outputLabel for="email" value="E-mail" />
 
             <p:inputText
-                    value="#{userRegisterBean.email}"
+                    value="#{customerRegisterBean.email}"
                     placeholder="E-Mail"
                     type="email"
                     id="email"
@@ -62,7 +65,7 @@
             <p:outputLabel for="password" value="Şifre" />
 
             <p:inputText
-                    value="#{userRegisterBean.password}"
+                    value="#{customerRegisterBean.password}"
                     placeholder="Şifre"
                     type="password"
                     id="password"
@@ -77,13 +80,13 @@
 
               <!-- Validasyon yaparak kayıt işlemi -->
               <p:commandButton
-                      action="#{userRegisterBean.userRegister()}"
+                      action="#{customerRegisterBean.customerRegister()}"
                       value="Kayıt Ol"
                       ajax="false" />
 
               <!-- Validasyonları atlayarak login sayfasına git -->
               <p:commandButton
-                      action="#{userRegisterBean.gotoLogin()}"
+                      action="#{customerRegisterBean.gotoLogin()}"
                       value="Giriş Yap"
                       styleClass="p-button-info"
                       ajax="false"
