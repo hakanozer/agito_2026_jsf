@@ -14,6 +14,9 @@
             <div class="col-sm-4"></div>
             <div class="col-sm-4">
                 <h2>Kullanıcı Giriş</h2>
+                <h:panelGroup rendered="#{not empty customerLoginBean.error}">
+                    <p:staticMessage severity="error" summary="Hata" detail="#{customerLoginBean.error}" style="width: 100%"/>
+                </h:panelGroup>
                 <h:form>
                     <div class="mb-3">
                         <p:outputLabel for="email" value="E-mail" />

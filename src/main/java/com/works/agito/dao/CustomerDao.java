@@ -2,6 +2,7 @@
 package com.works.agito.dao;
 
 import com.works.agito.entity.Customer;
+import com.works.agito.utils.PasswordUtil;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -33,6 +34,8 @@ public class CustomerDao {
     public Customer saveCustomer(Customer customer) {
         EntityManager em = emf();
         EntityTransaction tx = em.getTransaction();
+        String encryptedPassword = PasswordUtil.encrypt(customer.getPassword());
+        customer.setPassword(encryptedPassword);
         try {
             tx.begin();
             em.persist(customer);
@@ -50,5 +53,28 @@ public class CustomerDao {
             em.close();
         }
     }
+
+    // Emalil ve passsword ile giriş
+    public Customer login(String email, String password) {
+        EntityManager em = emf();
+        Customer customer = null;
+        try {
+            customer = emailCheck(email);
+            if (customer != null) {
+                boolean passwordCheck = PasswordUtil.verify(password, customer.getPassword());
+                if (passwordCheck) {
+                    return customer;
+                }
+            }
+        }catch (Exception e) {
+
+        }finally {
+            em.close();
+        }
+        return null;
+    }
+
+
+
 
 }
