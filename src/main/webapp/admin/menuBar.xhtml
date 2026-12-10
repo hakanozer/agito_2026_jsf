@@ -1,0 +1,44 @@
+<div class="card"
+     xmlns="http://www.w3.org/1999/xhtml"
+     xmlns:f="jakarta.faces.core"
+     xmlns:p="primefaces"
+     xmlns:h="jakarta.faces.html">
+  <h:form>
+    <p:growl id="messages"/>
+    <p:menubar>
+      <f:facet name="start">
+        <h:outputText value="Şirket Yönetim Sistemi" styleClass="mr-2"/>
+      </f:facet>
+
+      <p:menuitem value="Dashboard" outcome="dashboard.xhtml"
+                  icon="pi pi-fw pi-file"/>
+
+      <p:menuitem value="Products" outcome="products.xhtml"
+                  icon="pi pi-fw pi-pencil"/>
+
+      <p:menuitem value="Users" outcome="users.xhtml"
+                  icon="pi pi-fw pi-user"/>
+
+      <p:menuitem value="Profile"
+                  icon="pi pi-fw pi-calendar"/>
+
+      <p:divider layout="vertical"/>
+
+
+      <f:facet name="end">
+        <i class="pi pi-fw pi-user"></i>
+        <span style="margin-right: 5px">#{c_name}</span>
+
+        <div class="p-input-icon-left mr-2">
+          <i class="pi pi-fw pi-search"/>
+          <p:inputText placeholder="Search"/>
+        </div>
+
+        <p:button value="Logout"
+                  icon="pi pi-fw pi-sign-out"
+                  styleClass="p-button-info"/>
+      </f:facet>
+
+    </p:menubar>
+  </h:form>
+</div>
