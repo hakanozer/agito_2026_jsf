@@ -1,0 +1,166 @@
+/* ================================
+   MAIN NAVBAR
+================================ */
+.app-navbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 65px;
+    padding: 10px 24px;
+    background: var(--surface-card, #ffffff);
+    border-bottom: 1px solid var(--surface-border, #dee2e6);
+}
+
+.navbar-brand {
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.desktop-menu {
+    flex: 1;
+}
+
+/* PrimeFaces sınıfları "ui-" ile başlar ("p-" PrimeReact/PrimeVue'ye aittir) */
+.desktop-menu .ui-menubar {
+    border: none;
+    background: transparent;
+    padding: 0;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+/* ================================
+   HAMBURGER BUTTON
+================================ */
+.app-navbar .mobile-menu-button {
+    display: none;                 /* büyük ekranda gizli */
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid var(--surface-border, #dee2e6);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.app-navbar .mobile-menu-button:hover {
+    background: var(--surface-hover, #f1f3f5);
+}
+
+.app-navbar .mobile-menu-button .pi {
+    font-size: 20px;
+}
+
+/* ================================
+   DRAWER
+================================ */
+.ui-sidebar.mobile-drawer {
+    width: 300px !important;
+    max-width: 85vw;
+}
+
+.drawer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.drawer-brand i {
+    font-size: 21px;
+}
+
+.drawer-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 12px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--surface-border, #dee2e6);
+    font-weight: 600;
+}
+
+.drawer-user i {
+    font-size: 20px;
+}
+
+.drawer-menu .ui-menu {
+    width: 100%;
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+
+.drawer-menu .ui-menuitem-link {
+    padding: 14px 12px;
+}
+
+.drawer-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--surface-border, #dee2e6);
+}
+
+/* ================================
+   DESKTOP (>= 992px): menü açık, hamburger + drawer yok
+================================ */
+@media screen and (min-width: 992px) {
+    .app-navbar .mobile-menu-button {
+        display: none !important;
+    }
+    .ui-sidebar.mobile-drawer {
+        display: none !important;   /* yanlışlıkla açık kalırsa görünmesin */
+    }
+}
+
+/* ================================
+   TABLET & MOBILE (<= 991px): menü kapalı, hamburger görünür
+================================ */
+@media screen and (max-width: 991px) {
+    .app-navbar {
+        min-height: 60px;
+        padding: 10px 16px;
+        gap: 12px;
+    }
+
+    .app-navbar .desktop-menu,
+    .app-navbar .desktop-user {
+        display: none !important;
+    }
+
+    .app-navbar .mobile-menu-button {
+        display: inline-flex !important;
+    }
+
+    .navbar-brand {
+        font-size: 17px;
+    }
+}
+
+/* SMALL MOBILE */
+@media screen and (max-width: 480px) {
+    .app-navbar {
+        padding: 10px 12px;
+    }
+
+    .navbar-brand {
+        font-size: 15px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .ui-sidebar.mobile-drawer {
+        width: 280px !important;
+    }
+}

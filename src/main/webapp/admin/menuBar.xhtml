@@ -1,46 +1,302 @@
-<div class="card"
-     xmlns="http://www.w3.org/1999/xhtml"
-     xmlns:f="jakarta.faces.core"
-     xmlns:p="primefaces"
-     xmlns:h="jakarta.faces.html">
-  <h:form>
-    <p:growl id="messages"/>
-    <p:menubar>
-      <f:facet name="start">
-        <h:outputText value="Şirket Yönetim Sistemi" styleClass="mr-2"/>
-      </f:facet>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:p="primefaces">
 
-      <p:menuitem value="Dashboard" outcome="dashboard.xhtml"
-                  icon="pi pi-fw pi-file"/>
+  <!-- Stiller bileşenin içinde: harici CSS yüklenmese de çalışır.
+       İsterseniz bu bloğu resources/css/navbar.css'e taşıyıp
+       <h:outputStylesheet name="css/navbar.css"/> ile yükleyebilirsiniz. -->
+  <style>
+    /* ===================== NAVBAR ===================== */
+    .app-navbar {
+      position: sticky; top: 0; z-index: 900;
+      display: flex; align-items: center; gap: 16px;
+      height: 64px; padding: 0 24px;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      box-shadow: 0 1px 3px rgba(16, 24, 40, .06);
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .app-navbar *, .mobile-drawer * { box-sizing: border-box; }
 
-      <p:menuitem value="Products" outcome="products.xhtml"
-                  icon="pi pi-fw pi-pencil"/>
+    /* Marka */
+    .app-navbar .navbar-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 18px; font-weight: 700; color: #111827;
+      white-space: nowrap; text-decoration: none; min-width: 0;
+    }
+    .app-navbar .brand-logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; flex-shrink: 0;
+      border-radius: 10px; background: #4f46e5; color: #fff;
+    }
+    .app-navbar .brand-logo .pi { font-size: 18px; }
+    .app-navbar .brand-text { overflow: hidden; text-overflow: ellipsis; }
 
-      <p:menuitem value="Users" outcome="users.xhtml"
-                  icon="pi pi-fw pi-user"/>
+    /* Masaüstü menü */
+    .app-navbar .desktop-menu {
+      flex: 1; display: flex; align-items: center; gap: 4px;
+      margin-left: 24px; height: 100%;
+    }
+    .app-navbar .nav-link {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 40px; padding: 0 14px;
+      border-radius: 8px;
+      color: #4b5563; font-size: 15px; font-weight: 500;
+      text-decoration: none !important;
+      transition: background .15s, color .15s;
+    }
+    .app-navbar .nav-link .pi { font-size: 16px; }
+    .app-navbar .nav-link:hover { background: #f3f4f6; color: #111827; }
+    .app-navbar .nav-link.is-active { background: #eef2ff; color: #4338ca; font-weight: 600; }
 
-      <p:menuitem value="Profile"
-                  icon="pi pi-fw pi-calendar"/>
+    /* Kullanıcı alanı */
+    .app-navbar .navbar-user {
+      display: flex; align-items: center; gap: 12px;
+      margin-left: auto; white-space: nowrap;
+    }
+    .app-navbar .user-chip {
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 12px 4px 4px;
+      border-radius: 999px; background: #f9fafb; border: 1px solid #e5e7eb;
+    }
+    .avatar {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; flex-shrink: 0;
+      border-radius: 50%; background: #e0e7ff; color: #4338ca;
+    }
+    .avatar .pi { font-size: 15px; }
+    .app-navbar .user-name { font-size: 14px; font-weight: 600; color: #374151; }
 
-      <p:divider layout="vertical"/>
+    /* Çıkış butonu — temadan bağımsız */
+    .app-navbar .ui-button.btn-logout,
+    .mobile-drawer .ui-button.btn-logout {
+      background: #fff !important; color: #dc2626 !important;
+      border: 1px solid #fecaca !important; border-radius: 8px !important;
+      box-shadow: none !important; font-weight: 600;
+    }
+    .app-navbar .ui-button.btn-logout:hover,
+    .mobile-drawer .ui-button.btn-logout:hover {
+      background: #fef2f2 !important; border-color: #f87171 !important;
+    }
+    .app-navbar .ui-button.btn-logout { height: 38px; }
 
+    /* Hamburger */
+    .app-navbar .mobile-menu-button {
+      display: none; align-items: center; justify-content: center;
+      width: 40px; height: 40px; padding: 0; flex-shrink: 0;
+      border: 1px solid #e5e7eb; border-radius: 10px;
+      background: #fff; color: #374151; cursor: pointer;
+      -webkit-appearance: none; appearance: none;
+    }
+    .app-navbar .mobile-menu-button:hover { background: #f3f4f6; }
+    .app-navbar .mobile-menu-button .pi { font-size: 18px; }
 
-      <f:facet name="end">
-        <i class="pi pi-fw pi-user"></i>
-        <span style="margin-right: 5px">#{c_name}</span>
+    .app-navbar .mobile-avatar { display: none; margin-left: auto; }
 
-        <div class="p-input-icon-left mr-2">
-          <i class="pi pi-fw pi-search"/>
-          <p:inputText placeholder="Search"/>
+    /* ===================== DRAWER ===================== */
+    .ui-sidebar.mobile-drawer {
+      width: 300px !important; max-width: 85vw;
+      padding: 0 !important;
+      display: flex; flex-direction: column;
+    }
+    .mobile-drawer .ui-sidebar-content { display: flex; flex-direction: column; flex: 1; padding: 0; }
+    .mobile-drawer .drawer-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 16px; font-weight: 700; color: #111827;
+    }
+    .mobile-drawer .drawer-brand .brand-logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 9px; background: #4f46e5; color: #fff;
+    }
+    .mobile-drawer .drawer-user {
+      display: flex; align-items: center; gap: 12px;
+      margin: 12px 16px 8px; padding: 12px;
+      border-radius: 12px; background: #f9fafb; border: 1px solid #e5e7eb;
+    }
+    .mobile-drawer .drawer-user .avatar { width: 40px; height: 40px; }
+    .mobile-drawer .drawer-user .user-name { font-weight: 600; color: #111827; }
+    .mobile-drawer .drawer-user .user-sub { font-size: 12px; color: #6b7280; }
+
+    .mobile-drawer .drawer-section-title {
+      padding: 16px 20px 6px; font-size: 11px; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase; color: #9ca3af;
+    }
+    .mobile-drawer .drawer-menu { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; }
+    .mobile-drawer .drawer-link {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 12px; border-radius: 10px;
+      color: #374151; font-size: 15px; font-weight: 500;
+      text-decoration: none !important;
+    }
+    .mobile-drawer .drawer-link .pi { font-size: 17px; width: 20px; text-align: center; color: #6b7280; }
+    .mobile-drawer .drawer-link:hover { background: #f3f4f6; }
+    .mobile-drawer .drawer-link.is-active { background: #eef2ff; color: #4338ca; font-weight: 600; }
+    .mobile-drawer .drawer-link.is-active .pi { color: #4338ca; }
+
+    .mobile-drawer .drawer-footer {
+      margin-top: auto; padding: 16px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .mobile-drawer .drawer-footer .ui-button.btn-logout { width: 100%; height: 44px; }
+
+    /* ===================== RESPONSIVE ===================== */
+
+    /* Geniş-orta ekran (laptop): kullanıcı adını gizle, sadece ikonlar */
+    @media (max-width: 1199px) {
+      .app-navbar .user-name { display: none; }
+      .app-navbar .user-chip { padding: 4px; }
+      .app-navbar .btn-logout .ui-button-text { display: none; }
+      .app-navbar .ui-button.btn-logout { width: 38px; padding: 0 !important; }
+      .app-navbar .ui-button.btn-logout .ui-button-icon-left {
+        position: static; margin: 0 auto;
+      }
+      .app-navbar .ui-button.btn-logout.ui-button-text-icon-left { padding: 0 !important; }
+    }
+
+    /* Tablet + mobil: menü kapanır, hamburger açılır */
+    @media (max-width: 991px) {
+      .app-navbar { height: 58px; padding: 0 16px; gap: 12px; }
+      .app-navbar .desktop-menu,
+      .app-navbar .navbar-user { display: none !important; }
+      .app-navbar .mobile-menu-button { display: inline-flex !important; }
+      .app-navbar .mobile-avatar { display: inline-flex; }
+      .app-navbar .navbar-brand { font-size: 16px; }
+    }
+
+    /* Masaüstünde drawer asla görünmesin */
+    @media (min-width: 992px) {
+      .ui-sidebar.mobile-drawer { display: none !important; }
+    }
+
+    /* Küçük telefon */
+    @media (max-width: 480px) {
+      .app-navbar { padding: 0 12px; gap: 10px; }
+      .app-navbar .brand-logo { width: 32px; height: 32px; }
+      .app-navbar .navbar-brand { font-size: 15px; }
+    }
+
+  </style>
+
+  <h:form id="menuForm">
+    <p:growl id="messages" showDetail="true"/>
+
+    <header class="app-navbar">
+
+      <!-- Hamburger: yalnızca tablet / mobil -->
+      <button type="button" class="mobile-menu-button" aria-label="Menüyü aç"
+              onclick="PF('mobileDrawer').show(); return false;">
+        <i class="pi pi-bars"></i>
+      </button>
+
+      <!-- Marka -->
+      <h:link outcome="dashboard.xhtml" styleClass="navbar-brand">
+        <span class="brand-logo"><i class="pi pi-building"></i></span>
+        <span class="brand-text">Şirket Yönetim Sistemi</span>
+      </h:link>
+
+      <!-- Masaüstü menü -->
+      <nav class="desktop-menu">
+        <h:link outcome="dashboard.xhtml" styleClass="nav-link #{view.viewId.endsWith('dashboard.xhtml') ? 'is-active' : ''}">
+          <i class="pi pi-home"></i><span>Dashboard</span>
+        </h:link>
+        <h:link outcome="products.xhtml" styleClass="nav-link #{view.viewId.endsWith('products.xhtml') ? 'is-active' : ''}">
+          <i class="pi pi-box"></i><span>Ürünler</span>
+        </h:link>
+        <h:link outcome="users.xhtml" styleClass="nav-link #{view.viewId.endsWith('users.xhtml') ? 'is-active' : ''}">
+          <i class="pi pi-users"></i><span>Kullanıcılar</span>
+        </h:link>
+      </nav>
+
+      <!-- Masaüstü kullanıcı alanı -->
+      <div class="navbar-user">
+        <div class="user-chip" title="#{c_name}">
+          <span class="avatar"><i class="pi pi-user"></i></span>
+          <h:outputText value="#{c_name}" styleClass="user-name"/>
         </div>
+        <p:commandButton value="Çıkış" icon="pi pi-sign-out" title="Çıkış"
+                         styleClass="btn-logout"
+                         action="#{menuBarBean.logout}" ajax="false">
+          <p:confirm header="Çıkış Onayı"
+                     message="Oturumunuzu kapatmak istediğinize emin misiniz?"
+                     icon="pi pi-exclamation-triangle"/>
+        </p:commandButton>
+      </div>
 
-        <p:commandButton value="Logout"
-                  action="#{menuBarBean.logout}"
-                  icon="pi pi-fw pi-sign-out"
-                  ajax="false"
-                  styleClass="p-button-info"/>
+      <!-- Mobilde sağ üstte avatar (drawer'ı açar) -->
+      <button type="button" class="avatar mobile-avatar" aria-label="Hesap"
+              style="border:0;cursor:pointer"
+              onclick="PF('mobileDrawer').show(); return false;">
+        <i class="pi pi-user"></i>
+      </button>
+    </header>
+
+    <!-- Tablet / mobil drawer -->
+    <p:sidebar widgetVar="mobileDrawer" position="left" modal="true"
+               blockScroll="true" styleClass="mobile-drawer">
+      <f:facet name="header">
+        <div class="drawer-brand">
+          <span class="brand-logo"><i class="pi pi-building"></i></span>
+          <span>Şirket Yönetim Sistemi</span>
+        </div>
       </f:facet>
 
-    </p:menubar>
+      <div class="drawer-user">
+        <span class="avatar"><i class="pi pi-user"></i></span>
+        <div>
+          <div class="user-name"><h:outputText value="#{c_name}"/></div>
+          <div class="user-sub">Oturum açık</div>
+        </div>
+      </div>
+
+      <div class="drawer-section-title">Menü</div>
+      <nav class="drawer-menu">
+        <h:link outcome="dashboard.xhtml" styleClass="drawer-link #{view.viewId.endsWith('dashboard.xhtml') ? 'is-active' : ''}">
+          <i class="pi pi-home"></i><span>Dashboard</span>
+        </h:link>
+        <h:link outcome="products.xhtml" styleClass="drawer-link #{view.viewId.endsWith('products.xhtml') ? 'is-active' : ''}">
+          <i class="pi pi-box"></i><span>Ürünler</span>
+        </h:link>
+        <h:link outcome="users.xhtml" styleClass="drawer-link #{view.viewId.endsWith('users.xhtml') ? 'is-active' : ''}">
+          <i class="pi pi-users"></i><span>Kullanıcılar</span>
+        </h:link>
+      </nav>
+
+      <div class="drawer-footer">
+        <p:commandButton value="Çıkış Yap" icon="pi pi-sign-out"
+                         styleClass="btn-logout"
+                         action="#{menuBarBean.logout}" ajax="false">
+          <p:confirm header="Çıkış Onayı"
+                     message="Oturumunuzu kapatmak istediğinize emin misiniz?"
+                     icon="pi pi-exclamation-triangle"/>
+        </p:commandButton>
+      </div>
+    </p:sidebar>
+
+    <!-- Global onay penceresi -->
+    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade"
+                     responsive="true" width="350">
+      <p:commandButton value="Evet" type="button" icon="pi pi-check"
+                       styleClass="ui-confirmdialog-yes ui-button-danger"/>
+      <p:commandButton value="Hayır" type="button" icon="pi pi-times"
+                       styleClass="ui-confirmdialog-no ui-button-secondary"/>
+    </p:confirmDialog>
   </h:form>
-</div>
+
+  <!-- Ekran büyüyünce açık drawer'ı kapat -->
+  <script>
+    (function () {
+      var mq = window.matchMedia('(min-width: 992px)');
+      function onChange(e) {
+        if (!e.matches) return;
+        var w = window.PrimeFaces ? PrimeFaces.widgets['mobileDrawer'] : null;
+        if (w) { w.hide(); }
+      }
+      if (mq.addEventListener) { mq.addEventListener('change', onChange); }
+      else { mq.addListener(onChange); }
+    })();
+  </script>
+</ui:composition>
