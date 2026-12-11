@@ -44,6 +44,9 @@ public class CustomerLoginBean {
             session.setAttribute("name", customer.getName());
             session.setAttribute("email", customer.getEmail());
 
+            // Tarayıcı iz parmağı (User-Agent) kaydı - session hijacking / fixation önlemi
+            session.setAttribute("userAgent", request.getHeader("User-Agent"));
+
             // Session Timeout - 30 dakika
             session.setMaxInactiveInterval(30 * 60);
 

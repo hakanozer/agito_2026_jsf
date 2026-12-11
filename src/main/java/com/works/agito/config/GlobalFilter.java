@@ -22,6 +22,19 @@ public class GlobalFilter implements Filter {
         // Kimlik doğrulamasından önce oturum oluşturulmamalı (session fixation önlemi)
         HttpSession session = req.getSession(false);
         Object id = session != null ? session.getAttribute("id") : null;
+
+        // Session hijacking / fixation önlemi: giriş yapmış kullanıcının tarayıcı iz parmasını (User-Agent) kontrol et
+        // Farklı bir tarayıcı/cihazdan aynı session ID ile erişim denendiğinde oturumu geçersiz kıl
+        if (session != null && id != null) {
+            String storedUserAgent = (String) session.getAttribute("userAgent");
+            String currentUserAgent = req.getHeader("User-Agent");
+            if (storedUserAgent != null && !storedUserAgent.equals(currentUserAgent)) {
+                session.invalidate();
+                res.sendRedirect(req.getContextPath() + "/index.xhtml");
+                return;
+            }
+        }
+
         if ( (uri.equals(appName + "") || uri.equals(appName + "index.xhtml") || uri.equals(appName + "register.xhtml")) && id != null ) {
             // kullanıcının oturumu var!, dashboard redirect
             res.sendRedirect(req.getContextPath() + "/admin/dashboard.xhtml");

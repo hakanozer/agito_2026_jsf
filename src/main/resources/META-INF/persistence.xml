@@ -7,6 +7,8 @@
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
         <class>com.works.agito.entity.Customer</class>
+        <class>com.works.agito.entity.Product</class>
+        <class>com.works.agito.entity.Category</class>
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
