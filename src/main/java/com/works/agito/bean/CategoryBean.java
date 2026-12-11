@@ -4,6 +4,7 @@ import com.works.agito.dao.CategoryDao;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import lombok.Getter;
@@ -12,12 +13,13 @@ import org.primefaces.event.SelectEvent;
 import org.primefaces.event.ToggleSelectEvent;
 import org.primefaces.event.UnselectEvent;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Named("categoryBean")
-@RequestScoped
+@ViewScoped
 @Getter @Setter
-public class CategoryBean {
+public class CategoryBean implements Serializable {
 
     @Inject private CategoryDao categoryDao;
     private String[] selectedCities2;

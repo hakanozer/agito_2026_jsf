@@ -5,20 +5,306 @@
         xmlns:ui="jakarta.faces.facelets"
         xmlns:p="primefaces"
         xmlns:h="jakarta.faces.html">
+
     <ui:define name="content">
 
-        <h2>Admin Dashboard</h2>
-        <h:form>
-            <h5>Kategori</h5>
-            <p:selectCheckboxMenu id="multiple"
-                                  multiple="true" emptyLabel="Please select..." updateLabel="true"
-                                  style="min-width: 15rem" panelStyle="width: 30rem" scrollHeight="250"
-                                  value="#{categoryBean.selectedCities2}">
-                <p:ajax event="toggleSelect" listener="#{categoryBean.onToggleSelect}"/>
-                <p:ajax event="itemSelect" listener="#{categoryBean.onItemSelect}"/>
-                <p:ajax event="itemUnselect" listener="#{categoryBean.onItemUnselect}"/>
-                <f:selectItems value="#{categoryBean.stringCategory}"/>
-            </p:selectCheckboxMenu>
+        <h:form id="productForm">
+
+            <p:messages id="messages"
+                        showDetail="true"
+                        closable="true">
+                <p:autoUpdate />
+            </p:messages>
+
+            <div class="card">
+
+                <div class="flex justify-content-between
+                            align-items-center mb-4">
+
+                    <h2>Product Management</h2>
+
+
+                </div>
+
+                <!-- PRODUCT FORM -->
+
+                <p:panel id="productFields"
+                         header="Product Information"
+                         styleClass="mb-4">
+
+                    <style>
+                        .product-form .field {
+                            display: flex;
+                            align-items: center;
+                            margin-bottom: 1.25rem;
+                        }
+
+                        .product-form .field > label {
+                            width: 150px;
+                            min-width: 150px;
+                            margin-bottom: 0;
+                            font-weight: 600;
+                        }
+
+                        .product-form .field > input,
+                        .product-form .field > textarea,
+                        .product-form .field > .ui-inputnumber,
+                        .product-form .field > .ui-selectcheckboxmenu {
+                            flex: 1;
+                            min-width: 0;
+                        }
+
+                        .product-form .field .w-full {
+                            width: 100%;
+                        }
+                    </style>
+
+                    <div class="formgrid grid product-form">
+
+                        <!-- PRODUCT TITLE -->
+                        <div class="field col-12">
+
+                            <p:outputLabel for="title" value="Product Title"/>
+
+                            <p:inputText
+                                    id="title"
+                                    value="#{productBean.product.title}"
+                                    required="true"
+                                    requiredMessage="Ürün adı zorunludur."
+                                    maxlength="150"
+                                    placeholder="Enter product name"
+                                    styleClass="w-full"/>
+
+                        </div>
+
+                        <!-- DESCRIPTION -->
+                        <div class="field col-12">
+
+                            <p:outputLabel for="description" value="Description"/>
+
+                            <p:inputTextarea
+                                    id="description"
+                                    value="#{productBean.product.description}"
+                                    rows="3"
+                                    maxlength="1000"
+                                    autoResize="true"
+                                    placeholder="Enter product description"
+                                    styleClass="w-full"/>
+
+                        </div>
+
+                        <!-- PRICE -->
+                        <div class="field col-12 md:col-6">
+
+                            <p:outputLabel for="price" value="Price"/>
+
+                            <p:inputNumber
+                                    id="price"
+                                    value="#{productBean.product.price}"
+                                    required="true"
+                                    requiredMessage="Ürün fiyatı zorunludur."
+                                    minValue="0.01"
+                                    decimalPlaces="2"
+                                    thousandSeparator="."
+                                    decimalSeparator=","
+                                    symbol=" ₺"
+                                    symbolPosition="s"
+                                    placeholder="0,00"
+                                    styleClass="w-full"/>
+
+                        </div>
+
+                        <!-- CATEGORY SELECT -->
+                        <div class="field col-12 md:col-6">
+
+                            <p:outputLabel for="categories" value="Categories"/>
+
+                            <p:selectCheckboxMenu
+                                    id="categories"
+                                    value="#{productBean.selectedCategoryIds}"
+                                    label="Select categories"
+                                    multiple="true"
+                                    emptyLabel="Please select..."
+                                    updateLabel="true"
+                                    filter="true"
+                                    filterMatchMode="contains"
+                                    style="min-width: 15rem"
+                                    panelStyle="width: 30rem"
+                                    scrollHeight="250"
+                                    styleClass="w-full">
+
+                                <f:selectItems
+                                        value="#{productBean.categoryOptions}"/>
+
+                            </p:selectCheckboxMenu>
+
+                        </div>
+
+                    </div>
+
+                    <!-- FORM BUTTONS -->
+
+                    <div class="flex gap-2 mt-3">
+
+                        <p:commandButton
+                                value="Save Product"
+                                icon="pi pi-check"
+                                rendered="#{not productBean.editMode}"
+                                action="#{productBean.save}"
+                                process="@this productFields"
+                                update="productFields productTable messages"/>
+
+                        <p:commandButton
+                                value="Update Product"
+                                icon="pi pi-save"
+                                rendered="#{productBean.editMode}"
+                                styleClass="ui-button-warning"
+                                action="#{productBean.update}"
+                                process="@this productFields"
+                                update="productFields productTable messages"/>
+
+                        <p:commandButton
+                                value="Clear"
+                                icon="pi pi-refresh"
+                                styleClass="ui-button-secondary"
+                                action="#{productBean.newProduct}"
+                                process="@this"
+                                update="productFields"/>
+
+                    </div>
+
+                </p:panel>
+
+                <!-- PRODUCT SEARCH -->
+
+                <p:panel header="Product List">
+
+                    <div class="flex gap-2 mb-3">
+
+                        <p:inputText
+                                id="searchText"
+                                value="#{productBean.searchText}"
+                                placeholder="Search product..."
+                                maxlength="150"
+                                style="width: 100%"/>
+
+                        <p:commandButton
+                                value="Search"
+                                icon="pi pi-search"
+                                action="#{productBean.search}"
+                                process="@this searchText"
+                                update="productTable messages"/>
+
+                        <p:commandButton
+                                value="Reset"
+                                icon="pi pi-refresh"
+                                styleClass="ui-button-secondary"
+                                action="#{productBean.clearSearch}"
+                                process="@this"
+                                update="searchText productTable messages"/>
+
+                    </div>
+
+                    <!-- PRODUCT DATATABLE -->
+
+                    <p:dataTable
+                            id="productTable"
+                            value="#{productBean.productList}"
+                            var="item"
+                            rowKey="#{item.pid}"
+                            paginator="true"
+                            rows="10"
+                            rowsPerPageTemplate="5,10,20,50"
+                            emptyMessage="No products found."
+                            responsiveLayout="scroll"
+                            stripedRows="true">
+
+                        <p:column
+                                headerText="ID"
+                                sortBy="#{item.pid}"
+                                style="width: 70px">
+
+                            <h:outputText value="#{item.pid}"/>
+
+                        </p:column>
+
+                        <p:column
+                                headerText="Product"
+                                sortBy="#{item.title}">
+
+                            <h:outputText value="#{item.title}"/>
+
+                        </p:column>
+
+                        <p:column headerText="Description">
+
+                            <h:outputText
+                                    value="#{item.description}"/>
+
+                        </p:column>
+
+                        <p:column
+                                headerText="Price"
+                                sortBy="#{item.price}">
+
+                            <h:outputText value="#{item.price}">
+                                <f:convertNumber
+                                        minFractionDigits="2"
+                                        maxFractionDigits="2"/>
+                            </h:outputText>
+
+                            <h:outputText value=" ₺"/>
+
+                        </p:column>
+
+                        <p:column headerText="Categories">
+
+                            <h:outputText
+                                    value="#{productBean.getCategoryNames(item)}"/>
+
+                        </p:column>
+
+                        <p:column
+                                headerText="Actions"
+                                style="width: 160px">
+
+                            <div class="flex gap-2">
+
+                                <!-- EDIT -->
+
+                                <p:commandButton
+                                        icon="pi pi-pencil"
+                                        title="Edit"
+                                        styleClass="ui-button-warning
+                                                ui-button-rounded"
+                                        action="#{productBean.edit(item)}"
+                                        process="@this"
+                                        update=":productForm:productFields :productForm:messages"/>
+
+                                <!-- DELETE -->
+
+                                <p:commandButton
+                                        icon="pi pi-trash"
+                                        title="Delete"
+                                        styleClass="ui-button-danger
+                                                ui-button-rounded"
+                                        action="#{productBean.delete(item.pid)}"
+                                        process="@this"
+                                        update="productTable productFields messages"
+                                        onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?');"/>
+
+                            </div>
+
+                        </p:column>
+
+                    </p:dataTable>
+
+                </p:panel>
+
+            </div>
+
         </h:form>
+
     </ui:define>
+
 </ui:composition>
