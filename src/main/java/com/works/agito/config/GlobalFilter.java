@@ -19,9 +19,9 @@ public class GlobalFilter implements Filter {
         String uri = req.getRequestURI();
         String appName = "/agito_war_exploded/";
 
-
-        HttpSession session = req.getSession();
-        Object id = session.getAttribute("id");
+        // Kimlik doğrulamasından önce oturum oluşturulmamalı (session fixation önlemi)
+        HttpSession session = req.getSession(false);
+        Object id = session != null ? session.getAttribute("id") : null;
         if ( (uri.equals(appName + "") || uri.equals(appName + "index.xhtml") || uri.equals(appName + "register.xhtml")) && id != null ) {
             // kullanıcının oturumu var!, dashboard redirect
             res.sendRedirect(req.getContextPath() + "/admin/dashboard.xhtml");

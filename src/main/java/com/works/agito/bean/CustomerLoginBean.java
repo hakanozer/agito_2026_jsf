@@ -33,12 +33,18 @@ public class CustomerLoginBean {
             FacesContext context = FacesContext.getCurrentInstance();
             HttpServletRequest request = (HttpServletRequest) context.getExternalContext().getRequest();
 
-            HttpSession session = request.getSession();
-            // kullanıcı bilgilerini sessione kaydet
+            // Session Fixation Önlemi: başarılı giriş sonrası eski oturum geçersiz kılınarak yeni bir session ID atanır
+            request.changeSessionId();
+
+            // Yeni oturum alınır (changeSessionId sonrası mevcut oturum; yoksa yeni bir tane açılır)
+            HttpSession session = request.getSession(true);
+
+            // Kullanıcı bilgileri yeni oturuma kaydedilir
             session.setAttribute("id", customer.getCid());
             session.setAttribute("name", customer.getName());
             session.setAttribute("email", customer.getEmail());
-            // Session Timeaout - 30 dakika
+
+            // Session Timeout - 30 dakika
             session.setMaxInactiveInterval(30 * 60);
 
             context.getExternalContext().redirect("admin/dashboard.xhtml");

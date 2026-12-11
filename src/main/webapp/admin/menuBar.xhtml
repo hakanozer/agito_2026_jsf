@@ -34,8 +34,10 @@
           <p:inputText placeholder="Search"/>
         </div>
 
-        <p:button value="Logout"
+        <p:commandButton value="Logout"
+                  action="#{menuBarBean.logout}"
                   icon="pi pi-fw pi-sign-out"
+                  ajax="false"
                   styleClass="p-button-info"/>
       </f:facet>
 
