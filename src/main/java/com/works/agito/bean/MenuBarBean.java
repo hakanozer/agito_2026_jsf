@@ -1,5 +1,6 @@
 package com.works.agito.bean;
 
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.AjaxBehaviorEvent;
@@ -18,15 +19,18 @@ import java.util.Locale;
 public class MenuBarBean implements Serializable {
 
     private String locale = "tr";
+    @PostConstruct
+    public void init() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        context.getViewRoot().setLocale(
+                Locale.forLanguageTag(locale)
+        );
+    }
 
     public void changeLocale(AjaxBehaviorEvent event) {
-
         System.out.println("CHANGE LOCALE METHOD CALLED!");
-
         System.out.println("Selected locale: " + locale);
-
         FacesContext context = FacesContext.getCurrentInstance();
-
         context.getViewRoot().setLocale(
                 Locale.forLanguageTag(locale)
         );

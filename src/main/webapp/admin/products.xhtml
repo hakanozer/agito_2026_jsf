@@ -1,3 +1,4 @@
+
 <ui:composition
         template="adminTemplate.xhtml"
         xmlns="http://www.w3.org/1999/xhtml"
@@ -5,31 +6,254 @@
         xmlns:ui="jakarta.faces.facelets"
         xmlns:p="primefaces"
         xmlns:h="jakarta.faces.html">
+
     <ui:define name="content">
 
-        <h2>Products</h2>
+        <style>
+            .products-container {
+                padding: 20px;
+            }
 
-        <f:metadata>
-            <f:viewAction action="#{newProductBean.refresh()}" />
-        </f:metadata>
+            .products-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 24px;
+            }
 
-        <h:form>
-            <h:inputText value="#{newProductBean.productName}" />
-            <h:commandButton id="addProductButton" value="Add Product" actionListener="#{newProductBean.addProduct}" />
-            <h:commandButton id="updateProductButton" value="Update Product" actionListener="#{newProductBean.addProduct}" />
-        </h:form>
+            .products-title {
+                font-size: 25px;
+                font-weight: 700;
+                color: #263238;
+                margin: 0;
+            }
 
-        <h:form styleClass="mt-4">
-            <p:outputLabel value="User Name:" for="userName" />
-            <p:inputText id="userName" value="#{newProductBean.userName}">
-                <p:ajax
-                    event="keyup"
-                    listener="#{newProductBean.changeUserName}"
-                    update="mesaj"
-                />
-            </p:inputText>
-            <p:outputLabel id="mesaj" value="Merhaba, #{newProductBean.userName}!" />
-        </h:form>
+            .products-subtitle {
+                color: #78909c;
+                font-size: 13px;
+                margin-top: 6px;
+            }
+
+            .product-image {
+                width: 65px;
+                height: 65px;
+                object-fit: contain;
+                border-radius: 10px;
+                background: #f5f7fa;
+                padding: 5px;
+            }
+
+            .product-name {
+                font-weight: 600;
+                color: #263238;
+                font-size: 14px;
+            }
+
+            .product-brand {
+                color: #90a4ae;
+                font-size: 12px;
+                margin-top: 5px;
+            }
+
+            .product-price {
+                font-weight: 700;
+                color: #16a34a;
+                font-size: 14px;
+            }
+
+            .product-stock {
+                font-weight: 600;
+                color: #455a64;
+            }
+
+            .products-table .ui-datatable-header {
+                background: #ffffff;
+                border: none;
+            }
+
+            .products-table .ui-datatable-data > tr > td {
+                padding: 14px 12px;
+                vertical-align: middle;
+            }
+
+            .products-table .ui-datatable-thead > tr > th {
+                background: #f8fafc;
+                color: #64748b;
+                font-size: 12px;
+                font-weight: 600;
+                padding: 14px 12px;
+            }
+
+            .products-table .ui-datatable-data > tr:hover {
+                background: #f8fafc;
+            }
+
+            .products-card {
+                background: #ffffff;
+                border-radius: 12px;
+                padding: 18px;
+                box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            }
+
+            .category-badge {
+                display: inline-block;
+                padding: 5px 10px;
+                border-radius: 20px;
+                background: #eff6ff;
+                color: #2563eb;
+                font-size: 11px;
+                font-weight: 600;
+            }
+        </style>
+
+        <div class="products-container">
+
+            <!-- Page Header -->
+            <div class="products-header">
+                <div>
+                    <h2 class="products-title">Products</h2>
+                    <div class="products-subtitle">
+                        Manage and monitor your products
+                    </div>
+                </div>
+
+                <h:form>
+                    <p:commandButton
+                            value="Refresh"
+                            icon="pi pi-refresh"
+                            action="#{newProductBean.refresh}"
+                            styleClass="ui-button-outlined"/>
+                </h:form>
+            </div>
+
+            <!-- Products Table -->
+            <div class="products-card">
+
+                <h:form id="productForm">
+
+                    <p:dataTable
+                            id="productTable"
+                            value="#{newProductBean.productList}"
+                            var="product"
+                            styleClass="products-table"
+                            rowKey="#{product.id}"
+                            paginator="true"
+                            rows="5"
+                            paginatorPosition="bottom"
+                            rowsPerPageTemplate="5,10,20"
+                            emptyMessage="No products found."
+                            stripedRows="true"
+                            reflow="true">
+
+                        <!-- Product Image -->
+                        <p:column headerText="Image"
+                                  style="width:100px; text-align:center;">
+
+                            <p:graphicImage
+                                    value="#{product.images[0]}"
+                                    styleClass="product-image"
+                                    alt="#{product.title}"/>
+
+                        </p:column>
+
+                        <!-- Product Information -->
+                        <p:column headerText="Product">
+
+                            <h:outputText
+                                    value="#{product.title}"
+                                    styleClass="product-name"/>
+
+                            <br/>
+
+                            <h:outputText
+                                    value="#{product.brand}"
+                                    styleClass="product-brand"/>
+
+                        </p:column>
+
+                        <!-- Category -->
+                        <p:column headerText="Category"
+                                  style="width:130px;">
+
+                            <h:outputText
+                                    value="#{product.category}"
+                                    styleClass="category-badge"/>
+
+                        </p:column>
+
+                        <!-- Price -->
+                        <p:column headerText="Price"
+                                  style="width:110px;">
+
+                            <h:outputText
+                                    value="#{product.price}"
+                                    styleClass="product-price">
+
+                                <f:convertNumber
+                                        type="currency"
+                                        currencySymbol="$"
+                                        minFractionDigits="2"/>
+
+                            </h:outputText>
+
+                        </p:column>
+
+                        <!-- Stock -->
+                        <p:column headerText="Stock"
+                                  style="width:90px;">
+
+                            <h:outputText
+                                    value="#{product.stock}"
+                                    styleClass="product-stock"/>
+
+                        </p:column>
+
+                        <!-- Rating -->
+                        <p:column headerText="Rating"
+                                  style="width:100px;">
+
+                            <i class="pi pi-star-fill"
+                               style="color:#f59e0b; font-size:12px;">
+                            </i>
+
+                            <h:outputText value=" #{product.rating}"/>
+
+                        </p:column>
+
+                    </p:dataTable>
+
+                </h:form>
+
+            </div>
+
+            <!-- Existing User Name Section -->
+            <div style="margin-top:25px; background:#fff; padding:20px; border-radius:12px;">
+
+                <h:form id="userForm">
+
+                    <p:outputLabel value="User Name:"
+                                   for="userName"/>
+
+                    <p:inputText
+                            id="userName"
+                            value="#{newProductBean.userName}">
+
+                        <p:ajax
+                                event="keyup"
+                                listener="#{newProductBean.changeUserName}"
+                                update="mesaj"/>
+
+                    </p:inputText>
+
+                    <p:outputLabel
+                            id="mesaj"
+                            value="Merhaba, #{newProductBean.userName}!"/>
+
+                </h:form>
+
+            </div>
+
+        </div>
 
     </ui:define>
 </ui:composition>
