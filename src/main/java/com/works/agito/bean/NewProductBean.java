@@ -23,7 +23,8 @@ public class NewProductBean implements Serializable {
     public void addProduct( ActionEvent event ) {
         String id = event.getComponent().getId();
         if (id.equals("addProductButton")) {
-            log.info("Add Product button clicked. Product Name: {}", productName);
+            System.out.println("CATALINA_HOME: " + System.getProperty("catalina.home"));
+            log.debug("Add product clicked. Product name: " + productName);
             event.getComponent().getAttributes().put("style", "background-color: red; color: white;");
         }else if (id.equals("updateProductButton")) {
             event.getComponent().getAttributes().put("style", "background-color: blue; color: white;");
