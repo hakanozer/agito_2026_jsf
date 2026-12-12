@@ -213,6 +213,26 @@
 
       <!-- Masaüstü kullanıcı alanı -->
       <div class="navbar-user">
+
+        <h:form id="localeForm">
+
+          <p:outputLabel id="welcomeLabel"
+                         value="Bilgi: #{msg.welcome}" />
+
+          <p:selectOneMenu value="#{menuBarBean.locale}">
+
+            <f:selectItem itemLabel="Türkçe" itemValue="tr" />
+            <f:selectItem itemLabel="English" itemValue="en" />
+
+            <p:ajax event="change"
+                    process="@this"
+                    listener="#{menuBarBean.changeLocale}"
+                    update="welcomeLabel" />
+
+          </p:selectOneMenu>
+
+        </h:form>
+
         <div class="user-chip" title="#{c_name}">
           <span class="avatar"><i class="pi pi-user"></i></span>
           <h:outputText value="#{c_name}" styleClass="user-name"/>

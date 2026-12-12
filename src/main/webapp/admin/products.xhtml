@@ -9,10 +9,26 @@
 
         <h2>Products</h2>
 
+        <f:metadata>
+            <f:viewAction action="#{newProductBean.refresh()}" />
+        </f:metadata>
+
         <h:form>
             <h:inputText value="#{newProductBean.productName}" />
             <h:commandButton id="addProductButton" value="Add Product" actionListener="#{newProductBean.addProduct}" />
             <h:commandButton id="updateProductButton" value="Update Product" actionListener="#{newProductBean.addProduct}" />
+        </h:form>
+
+        <h:form styleClass="mt-4">
+            <p:outputLabel value="User Name:" for="userName" />
+            <p:inputText id="userName" value="#{newProductBean.userName}">
+                <p:ajax
+                    event="keyup"
+                    listener="#{newProductBean.changeUserName}"
+                    update="mesaj"
+                />
+            </p:inputText>
+            <p:outputLabel id="mesaj" value="Merhaba, #{newProductBean.userName}!" />
         </h:form>
 
     </ui:define>
