@@ -9,5 +9,11 @@
 
         <h2>Products</h2>
 
+        <h:form>
+            <h:inputText value="#{newProductBean.productName}" />
+            <h:commandButton id="addProductButton" value="Add Product" actionListener="#{newProductBean.addProduct}" />
+            <h:commandButton id="updateProductButton" value="Update Product" actionListener="#{newProductBean.addProduct}" />
+        </h:form>
+
     </ui:define>
 </ui:composition>

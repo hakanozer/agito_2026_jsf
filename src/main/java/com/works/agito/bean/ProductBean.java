@@ -49,9 +49,15 @@ public class ProductBean implements Serializable {
 
     private boolean editMode;
 
+    public ProductBean() {
+        System.out.println("ProductBean Constructor Call");
+    }
+
     // Sayfa açılışı
     @PostConstruct
     public void init() {
+
+        System.out.println("ProductBean PostConstruct Call");
 
         product = new Product();
 
